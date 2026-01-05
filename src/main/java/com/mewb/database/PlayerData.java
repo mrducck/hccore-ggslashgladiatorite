@@ -43,12 +43,11 @@ public class PlayerData {
         this.lastSeen = lastSeen;
     }
 
-    // Check if player is deathbanned
     public boolean isDeathbanned() {
         return state == PlayerState.DEATHBANNED && System.currentTimeMillis() < deathbanExpiry;
     }
 
-    // Check if player is spectating
+
     public boolean isSpectating() {
         return state == PlayerState.SPECTATING && System.currentTimeMillis() < spectatorExpiry;
     }
@@ -59,7 +58,7 @@ public class PlayerData {
         return new Location(Bukkit.getWorld(deathWorld), deathX, deathY, deathZ);
     }
 
-    // Set death location
+  
     public void setDeathLocation(Location location) {
         this.deathX = location.getX();
         this.deathY = location.getY();

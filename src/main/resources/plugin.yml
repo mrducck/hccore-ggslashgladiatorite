@@ -1,0 +1,46 @@
+# plugin.yml
+name: HCCore
+version: 1.0.0
+main: com.mewb.HCCore
+api-version: '1.21'
+author: YourName
+description: Hardcore Survival Server Core Plugin
+
+commands:
+  hccore:
+    description: Main HCCore command
+    usage: /hccore [reload|info|help]
+    permission: hccore.admin
+  week:
+    description: View or manage server weeks
+    usage: /week [set|reset|newseason]
+  dimension:
+    description: Control dimension access
+    usage: /dimension <enable|disable> <overworld|nether|end>
+    permission: hccore.admin
+  beacon:
+    description: Manage respawn beacons
+    usage: /beacon [spawn|remove]
+    permission: hccore.admin
+  revive:
+    description: Revive a deathbanned player
+    usage: /revive <player>
+    permission: hccore.admin
+  deathban:
+    description: Check deathban status
+    usage: /deathban [player]
+  lives:
+    description: Check player stats
+    usage: /lives [player]
+  disable:
+    description: Disable blocks or items
+    usage: /disable <block|item|list|remove> <material>
+    permission: hccore.admin
+  grace:
+    description: Manage grace periods
+    usage: /grace [give|remove|check] [player] [duration]
+
+permissions:
+  hccore.admin:
+    description: Access to all admin commands
+    default: op

@@ -1,0 +1,136 @@
+
+week-system:
+  auto-progression: true
+  duration-days: 7
+  server-start-time: 0
+  week-override: -1
+
+
+dimensions:
+  overworld:
+    enabled: true
+    required-week: 1
+  
+  nether:
+    enabled: false
+    required-week: 2
+  
+  end:
+    enabled: false
+    required-week: 3
+
+spectator:
+
+  duration-minutes: 10
+  movement-radius: 200
+
+
+combat:
+
+  tag-duration-seconds: 30
+  combat-log-penalty-days: 7
+  instant-kill: true
+
+
+grace:
+
+  beacon-winner-grace: 10
+  new-player-grace: 0
+  persist-offline: true
+
+respawn-beacon:
+  capture-time-seconds: 600
+  capture-radius: 10
+  contested-radius: 50
+  fireworks-enabled: true
+
+hub:
+  server-name: "hub"
+
+placeholders:
+  # Grace period prefixes (use ItemsAdder format: %img_icon_name%)
+  grace-prefix: "%img_grace_shield%"      # Shown when player has grace
+  no-grace-prefix: ""                     # Shown when player has no grace
+  
+  # Combat prefixes
+  combat-prefix: "%img_crossed_swords%"   # Shown when in combat
+  no-combat-prefix: ""                    # Shown when not in combat
+  
+  # You can also use MiniMessage format or legacy color codes:
+  # grace-prefix: "<green>⚔</green>"
+  # grace-prefix: "&a[SAFE]"
+
+
+database:
+  type: "sqlite"
+  
+
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "hccore"
+    username: "root"
+    password: "password"
+
+
+
+messages:
+  prefix: "&8[&c&lHC&8] &r"
+  
+
+  death:
+    broadcast: "{prefix}&c{player} &7has &c&lFALLEN"
+    title: "&c&lELIMINATED"
+    subtitle: "&7You are now spectating..."
+  
+
+  spectator:
+    start: "{prefix}&eYou are now in &6spectator mode &efor &610 minutes"
+    radius-limit: "{prefix}&cYou cannot move further from your death location!"
+    timeout: "{prefix}&cSpectator time expired. Sending you to hub..."
+    no-portal: "{prefix}&cYou cannot use portals while spectating!"
+  
+
+  deathban:
+    kicked: "&c&lDEATHBANNED\n\n&7You have been eliminated.\n&7Try again next season!\n\n&eDeathban expires: &f{time}"
+    combat-log: "&c&lCOMBAT LOGGED\n\n&7You logged out during combat.\n&7Penalty: &c7 days\n\n&eDeathban expires: &f{time}"
+  
+  # Dimension Messages
+  dimension:
+    locked: "{prefix}&cThe {dimension} &cis not yet available!"
+    unlocked: "{prefix}&aThe {dimension} &ahas been unlocked!"
+  
+  # Respawn Beacon Messages
+  beacon:
+    spawned: "{prefix}&aRespawn Beacon spawned at &e{x}, {y}, {z}"
+    capturing: "{prefix}&6{player} &eis capturing the Respawn Beacon... &7({progress}%)"
+    contested: "{prefix}&cRespawn Beacon is &lCONTESTED&c!"
+    captured: "{prefix}&a&l{player} has captured the Respawn Beacon!"
+    revived: "{prefix}&a{player} &7has been &a&lREVIVED &7by &e{reviver}&7!"
+    revived-grace: "{prefix}&eYou have been given &a10 minutes &eof grace period!"
+
+  # Combat Messages
+  combat:
+    tagged: "{prefix}&cYou are now in combat! Do not log out!"
+    tag-expired: "{prefix}&aYou are no longer in combat."
+    no-teleport: "{prefix}&cYou cannot teleport during combat!"
+  
+  # Grace Period Messages
+  grace:
+    started: "{prefix}&aGrace period started: &e{duration} minutes &7(Reason: {reason})"
+    expired: "{prefix}&cYour grace period has expired!"
+    cannot-attack: "{prefix}&cYou cannot attack players during grace period!"
+    cannot-attack-protected: "{prefix}&c{player} is protected by grace period!"
+  
+  # Disable System Messages
+  disable:
+    block: "{prefix}&cThis block is currently disabled &7({reason})"
+    item: "{prefix}&cThis item is currently disabled &7({reason})"
+  
+  # Admin Messages
+  admin:
+    week-set: "{prefix}&aWeek manually set to: &e{week}"
+    dimension-enabled: "{prefix}&aThe {dimension} has been enabled!"
+    dimension-disabled: "{prefix}&cThe {dimension} has been disabled!"
+    player-revived: "{prefix}&aYou have revived &e{player}"
+    reload: "{prefix}&aConfiguration reloaded!"

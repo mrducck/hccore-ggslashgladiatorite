@@ -1,0 +1,27 @@
+
+disabled:
+  blocks:
+
+
+  items:
+
+
+grace_restrictions:
+  blocks:
+    - end_crystal
+    - tnt
+    - respawn_anchor
+
+  items:
+    - elytra
+    - ender_pearl
+    - chorus_fruit
+    - totem_of_undying
+
+
+behavior:
+
+  show-message: true
+  use-action-bar: false
+  log-blocks: true
+  remove-existing: false
